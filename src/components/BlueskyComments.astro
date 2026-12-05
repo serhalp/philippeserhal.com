@@ -47,7 +47,7 @@ const postUrl = postUri ? atUriToBskyUrl(postUri) : undefined;
       <p class="text-muted-foreground font-mono text-sm">Failed to load comments.</p>
     </div>
     <div class="bluesky-comments-container hidden"></div>
-    <p class="bluesky-comments-empty hidden text-muted-foreground font-mono text-sm">
+    <p class="bluesky-comments-empty text-muted-foreground hidden font-mono text-sm">
       No comments yet. Be the first to reply!
     </p>
   </section>
@@ -233,11 +233,11 @@ const postUrl = postUri ? atUriToBskyUrl(postUri) : undefined;
 
 <style>
   .bluesky-comments-section {
-    @apply mt-16 pt-8 border-t border-border;
+    @apply border-border mt-16 border-t pt-8;
   }
 
   .bluesky-comments-cta {
-    @apply text-muted-foreground font-mono text-sm mb-8;
+    @apply text-muted-foreground mb-8 font-mono text-sm;
   }
 
   .bluesky-comments-container {

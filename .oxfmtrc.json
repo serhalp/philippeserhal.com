@@ -1,6 +1,10 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "astro": true,
-  "ignorePatterns": ["*.toml"],
-  "sortPackageJson": false
+  "jsdoc": true,
+  "sortImports": true,
+  "sortPackageJson": {
+    "sortScripts": true
+  },
+  "sortTailwindcss": true
 }

@@ -1,7 +1,7 @@
-import { defineConfig } from "unocss";
-import presetWind3, { type Theme } from "@unocss/preset-wind3";
 import presetTypography from "@unocss/preset-typography";
+import presetWind3, { type Theme } from "@unocss/preset-wind3";
 import transformerDirectives from "@unocss/transformer-directives";
+import { defineConfig } from "unocss";
 
 export default defineConfig<Theme>({
   presets: [

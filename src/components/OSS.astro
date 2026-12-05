@@ -135,15 +135,15 @@ const npmxUrl = (pkg: string) => `https://www.npmx.dev/package/${encodeURICompon
   <div class="container">
     <h2 class="section-title">OSS</h2>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-2">
       <div>
-        <h3 class="text-xl font-mono font-bold text-primary flex items-center mb-6">
+        <h3 class="text-primary mb-6 flex items-center font-mono text-xl font-bold">
           <span class="mr-2">#</span> Maintainer
         </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {maintainerProjects.map((project) => (
             <div class="project-card flex flex-col">
-              <div class="flex justify-between items-start mb-4">
+              <div class="mb-4 flex items-start justify-between">
                 <div class="text-primary">
                   <FolderIcon size={32} />
                 </div>
@@ -180,25 +180,25 @@ const npmxUrl = (pkg: string) => `https://www.npmx.dev/package/${encodeURICompon
                   ) : null}
                 </div>
               </div>
-              <h3 class="text-sm font-mono font-bold mb-2">
+              <h3 class="mb-2 font-mono text-sm font-bold">
                 <a href={project.github} target="_blank">
                   {project.title}
                 </a>
               </h3>
-              <p class="text-xs text-muted-foreground">{project.description}</p>
+              <p class="text-muted-foreground text-xs">{project.description}</p>
             </div>
           ))}
         </div>
       </div>
 
       <div>
-        <h3 class="text-xl font-mono font-bold text-primary flex items-center mb-6">
+        <h3 class="text-primary mb-6 flex items-center font-mono text-xl font-bold">
           <span class="mr-2">#</span> Contributor
         </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {contributorProjects.map((project) => (
             <div class="project-card flex flex-col">
-              <div class="flex justify-between items-start mb-4">
+              <div class="mb-4 flex items-start justify-between">
                 <div class="text-primary">
                   <FolderIcon size={32} />
                 </div>
@@ -225,12 +225,12 @@ const npmxUrl = (pkg: string) => `https://www.npmx.dev/package/${encodeURICompon
                   ) : null}
                 </div>
               </div>
-              <h3 class="text-sm font-mono font-bold mb-2">
+              <h3 class="mb-2 font-mono text-sm font-bold">
                 <a href={project.github} target="_blank">
                   {project.title}
                 </a>
               </h3>
-              <p class="text-xs text-muted-foreground">{project.description}</p>
+              <p class="text-muted-foreground text-xs">{project.description}</p>
             </div>
           ))}
         </div>

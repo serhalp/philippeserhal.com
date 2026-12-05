@@ -10,9 +10,9 @@
     "dev": "astro dev",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
+    "knip": "knip",
     "lint": "eslint --cache .",
     "lint:fix": "eslint --cache --fix .",
-    "knip": "knip",
     "preview": "astro preview",
     "test": "pnpm run format:check && pnpm run lint && pnpm run astro:check && pnpm run test:e2e",
     "test:e2e": "playwright test"

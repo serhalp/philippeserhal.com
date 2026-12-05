@@ -1,9 +1,9 @@
 // @ts-check
 
-import eslint from "@eslint/js";
 import e18e from "@e18e/eslint-plugin";
-import tseslint from "typescript-eslint";
+import eslint from "@eslint/js";
 import astroPlugin from "eslint-plugin-astro";
+import tseslint from "typescript-eslint";
 
 // @type {import('eslint').Linter.Config[]}
 export default [

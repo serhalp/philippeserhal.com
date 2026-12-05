@@ -1,10 +1,11 @@
 ---
 import { getCollection, render } from "astro:content";
-import Layout from "../../layouts/Layout.astro";
-import Header from "../../components/Header.astro";
-import Footer from "../../components/Footer.astro";
-import ExternalLinkIcon from "../../components/icons/ExternalLinkIcon.astro";
+
 import BlueskyComments from "../../components/BlueskyComments.astro";
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import ExternalLinkIcon from "../../components/icons/ExternalLinkIcon.astro";
+import Layout from "../../layouts/Layout.astro";
 
 export async function getStaticPaths() {
   const articles = await getCollection("articles");
@@ -37,35 +38,35 @@ const commentUrls = [canonicalUrl, ...(entry.data.external ? [entry.data.externa
   description={entry.data.description}
   image={entry.data.ogImage?.src}
 >
-  <div class="bg-background text-foreground min-h-screen flex flex-col">
+  <div class="bg-background text-foreground flex min-h-screen flex-col">
     <Header />
-    <main class="flex-grow container py-12">
-      <div class="max-w-5xl mx-auto">
+    <main class="container flex-grow py-12">
+      <div class="mx-auto max-w-5xl">
         <a
           href="/articles"
-          class="text-primary hover:text-accent font-mono text-sm mb-8 inline-block"
+          class="text-primary hover:text-accent mb-8 inline-block font-mono text-sm"
         >
           &lt;- Back to articles
         </a>
 
         <header class="mb-12">
-          <time class="text-sm text-muted-foreground font-mono block mb-2">
+          <time class="text-muted-foreground mb-2 block font-mono text-sm">
             {formatDate(entry.data.pubDate)}
           </time>
-          <h1 class="text-4xl md:text-5xl font-bold mb-4">{entry.data.title}</h1>
-          <p class="text-xl text-muted-foreground italic border-l-4 border-primary pl-4 py-2 bg-secondary/30">
+          <h1 class="mb-4 text-4xl font-bold md:text-5xl">{entry.data.title}</h1>
+          <p class="text-muted-foreground border-primary bg-secondary/30 border-l-4 py-2 pl-4 text-xl italic">
             {entry.data.description}
           </p>
         </header>
 
         {entry.data.external && (
-          <div class="mb-12 p-4 bg-secondary/50 border border-border rounded-lg flex items-center gap-3 text-sm font-mono">
+          <div class="bg-secondary/50 border-border mb-12 flex items-center gap-3 rounded-lg border p-4 font-mono text-sm">
             <span class="text-primary font-bold">[INFO]</span>
             <span class="text-muted-foreground">This article was also published on</span>
             <a
               href={entry.data.external.url}
               target="_blank"
-              class="text-foreground hover:text-primary underline underline-offset-4 flex items-center gap-1.5 transition-colors"
+              class="text-foreground hover:text-primary flex items-center gap-1.5 underline underline-offset-4 transition-colors"
             >
               {entry.data.external.label}
               <ExternalLinkIcon size={14} />
