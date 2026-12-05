@@ -19,7 +19,7 @@
 - `pnpm build`: Production static build for Netlify (`dist/`).
 - `pnpm preview`: Serve the built site locally for release checks.
 - `pnpm lint` / `pnpm lint:fix`: ESLint across Astro + Preact; fixes safe issues when requested.
-- `pnpm format` / `pnpm format:check`: Prettier (Astro plugin included).
+- `pnpm format` / `pnpm format:check`: oxfmt (Astro support included).
 - `pnpm astro:check`: Type and configuration validation for pages/components.
 - `pnpm test`: Runs `format:check`, `lint`, and `astro:check` in one gate; use before commits/PRs.
 
@@ -27,7 +27,7 @@
 
 - **Blog Content:** Use MDX for articles to support semantic `<figure>` tags and optimized image imports.
 - **Date Handling:** Always use `timeZone: "UTC"` when formatting article dates (e.g., `toLocaleDateString("en-US", { ..., timeZone: "UTC" })`) to prevent off-by-one errors caused by local build environment offsets.
-- **TypeScript:** Strict mode; Preact components use JSX runtime (`tsx`) and state via `@preact/signals`. Follow Prettier defaults.
+- **TypeScript:** Strict mode; Preact components use JSX runtime (`tsx`) and state via `@preact/signals`. Follow oxfmt defaults.
 - **Styling:** Use Tailwind utilities and the `@tailwindcss/typography` (`prose`) plugin for content. Custom `prose` overrides (like centering figures) should live in `tailwind.config.ts`.
 - **Navigation:** Header navigation follows an indexed directory style (e.g., `[0] ~/`, `[1] ~/articles`) using monospace fonts to match the terminal aesthetic.
 

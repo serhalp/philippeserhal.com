@@ -3,9 +3,7 @@ import ExternalLinkIcon from "./icons/ExternalLinkIcon.astro";
 import RssIcon from "./icons/RssIcon.astro";
 import { getWritingEntries } from "../lib/writing";
 
-const writingEntries = (await getWritingEntries())
-  .filter((entry) => !entry.isExternal)
-  .slice(0, 3);
+const writingEntries = (await getWritingEntries()).filter((entry) => !entry.isExternal).slice(0, 3);
 
 const otherPublications = [
   {
@@ -33,9 +31,7 @@ const formatDate = (date: Date) => {
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
       <div>
         <div class="flex items-center gap-3 mb-6">
-          <h3
-            class="text-xl font-mono font-bold text-primary flex items-center"
-          >
+          <h3 class="text-xl font-mono font-bold text-primary flex items-center">
             <span class="mr-2">#</span> Latest Articles
           </h3>
           <a
@@ -50,31 +46,27 @@ const formatDate = (date: Date) => {
           </a>
         </div>
         <div class="space-y-6">
-          {
-            writingEntries.map((entry) => (
-              <div class="group">
-                <a
-                  href={entry.href}
-                  class="block"
-                  target={entry.isExternal ? "_blank" : undefined}
-                  rel={entry.isExternal ? "noreferrer" : undefined}
-                >
-                  <div class="flex justify-between items-baseline mb-1">
-                    <h4 class="font-bold text-lg group-hover:text-primary transition-colors flex items-center gap-2">
-                      <span>{entry.title}</span>
-                      {entry.isExternal && <ExternalLinkIcon size={14} />}
-                    </h4>
-                    <span class="text-xs font-mono text-muted-foreground ml-2">
-                      {formatDate(entry.pubDate)}
-                    </span>
-                  </div>
-                  <p class="text-sm text-muted-foreground line-clamp-2">
-                    {entry.description}
-                  </p>
-                </a>
-              </div>
-            ))
-          }
+          {writingEntries.map((entry) => (
+            <div class="group">
+              <a
+                href={entry.href}
+                class="block"
+                target={entry.isExternal ? "_blank" : undefined}
+                rel={entry.isExternal ? "noreferrer" : undefined}
+              >
+                <div class="flex justify-between items-baseline mb-1">
+                  <h4 class="font-bold text-lg group-hover:text-primary transition-colors flex items-center gap-2">
+                    <span>{entry.title}</span>
+                    {entry.isExternal && <ExternalLinkIcon size={14} />}
+                  </h4>
+                  <span class="text-xs font-mono text-muted-foreground ml-2">
+                    {formatDate(entry.pubDate)}
+                  </span>
+                </div>
+                <p class="text-sm text-muted-foreground line-clamp-2">{entry.description}</p>
+              </a>
+            </div>
+          ))}
           <a
             href="/articles"
             class="inline-block text-sm font-mono text-primary hover:text-accent transition-colors mt-4"
@@ -85,35 +77,25 @@ const formatDate = (date: Date) => {
       </div>
 
       <div>
-        <h3
-          class="text-xl font-mono font-bold mb-6 text-primary flex items-center"
-        >
+        <h3 class="text-xl font-mono font-bold mb-6 text-primary flex items-center">
           <span class="mr-2">#</span>Publications
         </h3>
         <div class="space-y-6">
-          {
-            otherPublications.map((pub) => (
-              <div class="group">
-                <a href={pub.link} target="_blank" class="block">
-                  <div class="flex justify-between items-baseline mb-1">
-                    <h4 class="font-bold text-lg group-hover:text-primary transition-colors flex items-center gap-2">
-                      {pub.title}
-                      <ExternalLinkIcon size={14} />
-                    </h4>
-                    <span class="text-xs font-mono text-muted-foreground ml-2">
-                      {pub.date}
-                    </span>
-                  </div>
-                  <p class="text-sm text-muted-foreground italic line-clamp-2">
-                    {pub.journal}
-                  </p>
-                  <div class="text-xs font-mono text-accent mb-1">
-                    {pub.type}
-                  </div>
-                </a>
-              </div>
-            ))
-          }
+          {otherPublications.map((pub) => (
+            <div class="group">
+              <a href={pub.link} target="_blank" class="block">
+                <div class="flex justify-between items-baseline mb-1">
+                  <h4 class="font-bold text-lg group-hover:text-primary transition-colors flex items-center gap-2">
+                    {pub.title}
+                    <ExternalLinkIcon size={14} />
+                  </h4>
+                  <span class="text-xs font-mono text-muted-foreground ml-2">{pub.date}</span>
+                </div>
+                <p class="text-sm text-muted-foreground italic line-clamp-2">{pub.journal}</p>
+                <div class="text-xs font-mono text-accent mb-1">{pub.type}</div>
+              </a>
+            </div>
+          ))}
         </div>
       </div>
     </div>

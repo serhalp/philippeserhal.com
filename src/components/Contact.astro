@@ -42,9 +42,7 @@ import Terminal from "./Terminal.astro";
           </label>
 
           <label class="block">
-            <span class="block text-muted-foreground"
-              >Enter your email (optional):</span
-            >
+            <span class="block text-muted-foreground">Enter your email (optional):</span>
             <input
               id="contact-email"
               type="email"
@@ -79,10 +77,14 @@ import Terminal from "./Terminal.astro";
             <label
               for="contact-command"
               class="block text-muted-foreground"
-              data-contact-prompt-label>Enter your name:</label
+              data-contact-prompt-label
             >
+              Enter your name:
+            </label>
             <div class="flex items-center">
-              <span class="text-primary" aria-hidden="true">&gt;</span>
+              <span class="text-primary" aria-hidden="true">
+                &gt;
+              </span>
               <input
                 id="contact-command"
                 type="text"
@@ -99,25 +101,15 @@ import Terminal from "./Terminal.astro";
 </section>
 
 <script>
-  const forms = document.querySelectorAll<HTMLFormElement>(
-    "[data-contact-form]",
-  );
+  const forms = document.querySelectorAll<HTMLFormElement>("[data-contact-form]");
 
   for (const form of forms) {
     const fields = form.querySelector<HTMLElement>("[data-contact-fields]");
     const terminal = form.querySelector<HTMLElement>("[data-contact-terminal]");
-    const transcript = form.querySelector<HTMLElement>(
-      "[data-contact-transcript]",
-    );
-    const commandInput = form.querySelector<HTMLInputElement>(
-      "[data-contact-command]",
-    );
-    const promptLabel = form.querySelector<HTMLElement>(
-      "[data-contact-prompt-label]",
-    );
-    const promptRow = form.querySelector<HTMLElement>(
-      "[data-contact-prompt-row]",
-    );
+    const transcript = form.querySelector<HTMLElement>("[data-contact-transcript]");
+    const commandInput = form.querySelector<HTMLInputElement>("[data-contact-command]");
+    const promptLabel = form.querySelector<HTMLElement>("[data-contact-prompt-label]");
+    const promptRow = form.querySelector<HTMLElement>("[data-contact-prompt-row]");
 
     const nameInput = form.elements.namedItem("name");
     const emailInput = form.elements.namedItem("email");

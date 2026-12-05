@@ -15,32 +15,21 @@ test("renders the homepage and primary navigation", async ({ page }) => {
   await page.goto("/");
 
   await expect(page).toHaveTitle(siteTitlePattern);
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Philippe Serhal" }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("heading", { level: 2, name: writingHeadingPattern }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("heading", { level: 2, name: ossHeadingPattern }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("heading", { level: 2, name: projectsHeadingPattern }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("heading", { level: 2, name: contactHeadingPattern }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "[1] ~/articles" }),
-  ).toHaveAttribute("href", "/articles");
+  await expect(page.getByRole("heading", { level: 1, name: "Philippe Serhal" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: writingHeadingPattern })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: ossHeadingPattern })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: projectsHeadingPattern })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: contactHeadingPattern })).toBeVisible();
+  await expect(page.getByRole("link", { name: "[1] ~/articles" })).toHaveAttribute(
+    "href",
+    "/articles",
+  );
 });
 
 test("enhances the experience links", async ({ page }) => {
   await page.goto("/");
 
-  await expect(
-    page.getByRole("heading", { name: netlifyExperienceHeadingPattern }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: netlifyExperienceHeadingPattern })).toBeVisible();
 
   const goodEggsTab = page.getByRole("link", { name: goodEggsTabPattern });
   const goodEggsHeading = page.getByRole("heading", {
@@ -70,10 +59,7 @@ test("enhances the contact form into a terminal flow", async ({ page }) => {
 
   await page.goto("/");
 
-  await expect(page.locator("[data-contact-form]")).toHaveAttribute(
-    "data-enhanced",
-    "true",
-  );
+  await expect(page.locator("[data-contact-form]")).toHaveAttribute("data-enhanced", "true");
 
   const command = page.locator("[data-contact-command]");
 
@@ -110,9 +96,7 @@ test("enhances the contact form into a terminal flow", async ({ page }) => {
   expect(params.get("message")).toBe("Hello from Playwright.");
 });
 
-test("lets the enhanced contact form retry after a failed submission", async ({
-  page,
-}) => {
+test("lets the enhanced contact form retry after a failed submission", async ({ page }) => {
   const submissions: string[] = [];
 
   await page.route("**/", async (route) => {
@@ -148,9 +132,7 @@ test("lets the enhanced contact form retry after a failed submission", async ({
     command.press("Enter"),
   ]);
 
-  await expect(
-    page.getByText("Delivery failed. Please try again."),
-  ).toBeVisible();
+  await expect(page.getByText("Delivery failed. Please try again.")).toBeVisible();
   await expect(command).toHaveAccessibleName("Press Enter to retry:");
   expect(new URL(page.url()).pathname).toBe("/");
 
@@ -174,9 +156,7 @@ test("lets the enhanced contact form retry after a failed submission", async ({
   expect(params.get("message")).toBe("Hello from Playwright.");
 });
 
-test("keeps the contact form usable without JavaScript", async ({
-  browser,
-}) => {
+test("keeps the contact form usable without JavaScript", async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
 
   await page.goto("/");
@@ -192,9 +172,7 @@ test("keeps the contact form usable without JavaScript", async ({
   await expect(fallbackFields).toBeVisible();
   await expect(page.locator("[data-contact-terminal]")).toBeHidden();
   await expect(fallbackFields.getByLabel("Enter your name:")).toBeVisible();
-  await expect(
-    fallbackFields.getByLabel("Enter your email (optional):"),
-  ).toBeVisible();
+  await expect(fallbackFields.getByLabel("Enter your email (optional):")).toBeVisible();
   await expect(fallbackFields.getByLabel("Enter your message:")).toBeVisible();
 
   await page.close();

@@ -29,10 +29,7 @@ const formatDate = (date: Date) => {
 };
 
 const canonicalUrl = new URL(`/articles/${entry.id}/`, Astro.site).toString();
-const commentUrls = [
-  canonicalUrl,
-  ...(entry.data.external ? [entry.data.external.url] : []),
-];
+const commentUrls = [canonicalUrl, ...(entry.data.external ? [entry.data.external.url] : [])];
 ---
 
 <Layout
@@ -55,34 +52,26 @@ const commentUrls = [
           <time class="text-sm text-muted-foreground font-mono block mb-2">
             {formatDate(entry.data.pubDate)}
           </time>
-          <h1 class="text-4xl md:text-5xl font-bold mb-4">
-            {entry.data.title}
-          </h1>
-          <p
-            class="text-xl text-muted-foreground italic border-l-4 border-primary pl-4 py-2 bg-secondary/30"
-          >
+          <h1 class="text-4xl md:text-5xl font-bold mb-4">{entry.data.title}</h1>
+          <p class="text-xl text-muted-foreground italic border-l-4 border-primary pl-4 py-2 bg-secondary/30">
             {entry.data.description}
           </p>
         </header>
 
-        {
-          entry.data.external && (
-            <div class="mb-12 p-4 bg-secondary/50 border border-border rounded-lg flex items-center gap-3 text-sm font-mono">
-              <span class="text-primary font-bold">[INFO]</span>
-              <span class="text-muted-foreground">
-                This article was also published on
-              </span>
-              <a
-                href={entry.data.external.url}
-                target="_blank"
-                class="text-foreground hover:text-primary underline underline-offset-4 flex items-center gap-1.5 transition-colors"
-              >
-                {entry.data.external.label}
-                <ExternalLinkIcon size={14} />
-              </a>
-            </div>
-          )
-        }
+        {entry.data.external && (
+          <div class="mb-12 p-4 bg-secondary/50 border border-border rounded-lg flex items-center gap-3 text-sm font-mono">
+            <span class="text-primary font-bold">[INFO]</span>
+            <span class="text-muted-foreground">This article was also published on</span>
+            <a
+              href={entry.data.external.url}
+              target="_blank"
+              class="text-foreground hover:text-primary underline underline-offset-4 flex items-center gap-1.5 transition-colors"
+            >
+              {entry.data.external.label}
+              <ExternalLinkIcon size={14} />
+            </a>
+          </div>
+        )}
 
         <article class="prose prose-xl prose-invert max-w-none">
           <Content />
