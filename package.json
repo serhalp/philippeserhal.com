@@ -41,7 +41,7 @@
     "knip": "^6.51.1",
     "oxfmt": "^0.81.0",
     "sequoia-cli": "0.5.8",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.0",
     "typescript-eslint": "^8.74.0",
     "unocss": "^66.13.1"
   },
