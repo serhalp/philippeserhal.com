@@ -2,7 +2,7 @@
 import Terminal from "./Terminal.astro";
 ---
 
-<section id="contact" class="py-20 bg-secondary/20">
+<section id="contact" class="bg-secondary/20 py-20">
   <div class="container max-w-2xl text-center">
     <h2 class="section-title justify-center">Get In Touch</h2>
 
@@ -30,44 +30,42 @@ import Terminal from "./Terminal.astro";
 
         <div class="space-y-5" data-contact-fields>
           <label class="block">
-            <span class="block text-muted-foreground">Enter your name:</span>
+            <span class="text-muted-foreground block">Enter your name:</span>
             <input
               id="contact-name"
               type="text"
               name="name"
               autocomplete="name"
               required
-              class="mt-1 w-full bg-transparent border-0 border-b border-muted px-0 py-2 text-foreground outline-none transition-colors focus:border-primary"
+              class="border-muted text-foreground focus:border-primary mt-1 w-full border-0 border-b bg-transparent px-0 py-2 transition-colors outline-none"
             />
           </label>
 
           <label class="block">
-            <span class="block text-muted-foreground"
-              >Enter your email (optional):</span
-            >
+            <span class="text-muted-foreground block">Enter your email (optional):</span>
             <input
               id="contact-email"
               type="email"
               name="email"
               autocomplete="email"
-              class="mt-1 w-full bg-transparent border-0 border-b border-muted px-0 py-2 text-foreground outline-none transition-colors focus:border-primary"
+              class="border-muted text-foreground focus:border-primary mt-1 w-full border-0 border-b bg-transparent px-0 py-2 transition-colors outline-none"
             />
           </label>
 
           <label class="block">
-            <span class="block text-muted-foreground">Enter your message:</span>
+            <span class="text-muted-foreground block">Enter your message:</span>
             <textarea
               id="contact-message"
               name="message"
               required
               rows="4"
-              class="mt-1 min-h-28 w-full resize-y bg-transparent border-0 border-b border-muted px-0 py-2 text-foreground outline-none transition-colors focus:border-primary"
+              class="border-muted text-foreground focus:border-primary mt-1 min-h-28 w-full resize-y border-0 border-b bg-transparent px-0 py-2 transition-colors outline-none"
             ></textarea>
           </label>
 
           <button
             type="submit"
-            class="inline-flex items-center border border-primary px-4 py-2 font-mono text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-terminal"
+            class="border-primary text-primary hover:bg-primary hover:text-primary-foreground focus:ring-primary focus:ring-offset-terminal inline-flex items-center border px-4 py-2 font-mono transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none"
           >
             sendmail
           </button>
@@ -78,16 +76,20 @@ import Terminal from "./Terminal.astro";
           <div class="mt-2" data-contact-prompt-row>
             <label
               for="contact-command"
-              class="block text-muted-foreground"
-              data-contact-prompt-label>Enter your name:</label
+              class="text-muted-foreground block"
+              data-contact-prompt-label
             >
+              Enter your name:
+            </label>
             <div class="flex items-center">
-              <span class="text-primary" aria-hidden="true">&gt;</span>
+              <span class="text-primary" aria-hidden="true">
+                &gt;
+              </span>
               <input
                 id="contact-command"
                 type="text"
                 autocomplete="off"
-                class="ml-2 w-full bg-transparent border-none outline-none text-foreground font-mono"
+                class="text-foreground ml-2 w-full border-none bg-transparent font-mono outline-none"
                 data-contact-command
               />
             </div>
@@ -99,25 +101,15 @@ import Terminal from "./Terminal.astro";
 </section>
 
 <script>
-  const forms = document.querySelectorAll<HTMLFormElement>(
-    "[data-contact-form]",
-  );
+  const forms = document.querySelectorAll<HTMLFormElement>("[data-contact-form]");
 
   for (const form of forms) {
     const fields = form.querySelector<HTMLElement>("[data-contact-fields]");
     const terminal = form.querySelector<HTMLElement>("[data-contact-terminal]");
-    const transcript = form.querySelector<HTMLElement>(
-      "[data-contact-transcript]",
-    );
-    const commandInput = form.querySelector<HTMLInputElement>(
-      "[data-contact-command]",
-    );
-    const promptLabel = form.querySelector<HTMLElement>(
-      "[data-contact-prompt-label]",
-    );
-    const promptRow = form.querySelector<HTMLElement>(
-      "[data-contact-prompt-row]",
-    );
+    const transcript = form.querySelector<HTMLElement>("[data-contact-transcript]");
+    const commandInput = form.querySelector<HTMLInputElement>("[data-contact-command]");
+    const promptLabel = form.querySelector<HTMLElement>("[data-contact-prompt-label]");
+    const promptRow = form.querySelector<HTMLElement>("[data-contact-prompt-row]");
 
     const nameInput = form.elements.namedItem("name");
     const emailInput = form.elements.namedItem("email");

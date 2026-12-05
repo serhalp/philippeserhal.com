@@ -144,10 +144,7 @@ Luckily, I decided to check the library’s source code for good measure and [th
 The docs were lying to me! What else might they be lying about? I pulled up the scrubbing code and found [this regular expression](https://github.com/rollbar/rollbar.js/blob/f0140a050c270981cfb980c9aa492a2d032fcb2f/src/utility.js#L550):
 
 ```javascript
-new RegExp(
-  "\\\\[?(%5[bB])?" + scrubFields[i] + "\\\\[?(%5[bB])?\]?(%5[dD])?",
-  "i",
-);
+new RegExp("\\\\[?(%5[bB])?" + scrubFields[i] + "\\\\[?(%5[bB])?\]?(%5[dD])?", "i");
 ```
 
 Uhh. What? Let’s simplify this, using “pw” as an example:

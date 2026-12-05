@@ -20,7 +20,7 @@ The dev server runs at `http://localhost:4321`.
 ```bash
 pnpm test      # runs format check, lint, and type checking
 pnpm lint      # eslint
-pnpm format    # prettier
+pnpm format    # oxfmt
 ```
 
 ## Deployment

@@ -62,7 +62,7 @@
 }
 
 .section-title {
-  @apply text-4xl font-mono font-bold text-foreground mb-8 flex items-center;
+  @apply text-foreground mb-8 flex items-center font-mono text-4xl font-bold;
 }
 
 .section-title::before {
@@ -71,7 +71,7 @@
 }
 
 .link-highlight {
-  @apply text-primary transition-colors duration-200 underline underline-offset-4;
+  @apply text-primary underline underline-offset-4 transition-colors duration-200;
 }
 
 .link-highlight:hover {
@@ -79,7 +79,7 @@
 }
 
 .project-card {
-  @apply bg-card p-6 rounded-lg border border-border transition-all duration-100;
+  @apply bg-card border-border rounded-lg border p-6 transition-all duration-100;
 }
 
 .project-card:hover {
@@ -96,11 +96,11 @@
 }
 
 .tag {
-  @apply bg-secondary text-foreground px-3 py-1 rounded-full text-xs font-mono;
+  @apply bg-secondary text-foreground rounded-full px-3 py-1 font-mono text-xs;
 }
 
 .nav-link {
-  @apply text-muted-foreground transition-colors duration-200 px-3 py-1 rounded-md;
+  @apply text-muted-foreground rounded-md px-3 py-1 transition-colors duration-200;
 }
 
 .nav-link:hover {

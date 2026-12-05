@@ -13,8 +13,7 @@ const ossData = [
   },
   {
     title: "forges",
-    description:
-      "One client, every forge — unified TypeScript client for Git forges",
+    description: "One client, every forge — unified TypeScript client for Git forges",
     role: "maintainer" as const,
     github: "https://github.com/made-in-common/forges",
     npm: "forges",
@@ -22,8 +21,7 @@ const ossData = [
   },
   {
     title: "Gatsby",
-    description:
-      "React-based framework for building performant, static-first websites",
+    description: "React-based framework for building performant, static-first websites",
     role: "maintainer" as const,
     github: "https://github.com/gatsbyjs/gatsby",
     npm: "gatsby",
@@ -51,36 +49,30 @@ const ossData = [
   },
   {
     title: "Netlify Vite Plugin",
-    description:
-      "Vite plugin enabling full Netlify platform emulation in development",
+    description: "Vite plugin enabling full Netlify platform emulation in development",
     role: "maintainer" as const,
-    github:
-      "https://github.com/netlify/primitives/tree/main/packages/vite-plugin",
+    github: "https://github.com/netlify/primitives/tree/main/packages/vite-plugin",
     npm: "@netlify/vite-plugin",
   },
   {
     title: "Netlify TanStack Start Plugin",
     description: "TanStack Start integration for Netlify",
     role: "maintainer" as const,
-    github:
-      "https://github.com/netlify/primitives/tree/main/packages/vite-plugin-tanstack-start",
+    github: "https://github.com/netlify/primitives/tree/main/packages/vite-plugin-tanstack-start",
     npm: "@netlify/vite-plugin-tanstack-start",
   },
   {
     title: "Netlify Nuxt Module",
-    description:
-      "Nuxt module enabling full Netlify platform emulation in development",
+    description: "Nuxt module enabling full Netlify platform emulation in development",
     role: "maintainer" as const,
-    github:
-      "https://github.com/netlify/primitives/tree/main/packages/nuxt-module",
+    github: "https://github.com/netlify/primitives/tree/main/packages/nuxt-module",
     npm: "@netlify/nuxt",
   },
   {
     title: "Netlify React Router Plugin",
     description: "React Router (Remix) integration for deploying to Netlify",
     role: "maintainer" as const,
-    github:
-      "https://github.com/netlify/remix-compute/tree/main/packages/vite-plugin-react-router",
+    github: "https://github.com/netlify/remix-compute/tree/main/packages/vite-plugin-react-router",
     npm: "@netlify/vite-plugin-react-router",
   },
   {
@@ -94,8 +86,7 @@ const ossData = [
     title: "SvelteKit Netlify Adapter",
     description: "SvelteKit adapter for deploying to Netlify",
     role: "contributor" as const,
-    github:
-      "https://github.com/sveltejs/kit/tree/master/packages/adapter-netlify",
+    github: "https://github.com/sveltejs/kit/tree/master/packages/adapter-netlify",
     npm: "@sveltejs/adapter-netlify",
   },
   {
@@ -109,14 +100,12 @@ const ossData = [
     title: "Astro Netlify Adapter",
     description: "Astro adapter for Netlify",
     role: "contributor" as const,
-    github:
-      "https://github.com/withastro/astro/tree/main/packages/integrations/netlify",
+    github: "https://github.com/withastro/astro/tree/main/packages/integrations/netlify",
     npm: "@astrojs/netlify",
   },
   {
     title: "e18e",
-    description:
-      "Ecosystem performance initiative to clean up and speed up the JS ecosystem",
+    description: "Ecosystem performance initiative to clean up and speed up the JS ecosystem",
     role: "contributor" as const,
     github: "https://github.com/e18e/e18e",
   },
@@ -139,134 +128,111 @@ const ossData = [
 const maintainerProjects = ossData.filter((p) => p.role === "maintainer");
 const contributorProjects = ossData.filter((p) => p.role === "contributor");
 
-const npmxUrl = (pkg: string) =>
-  `https://www.npmx.dev/package/${encodeURIComponent(pkg)}`;
+const npmxUrl = (pkg: string) => `https://www.npmx.dev/package/${encodeURIComponent(pkg)}`;
 ---
 
 <section id="oss" class="py-20">
   <div class="container">
     <h2 class="section-title">OSS</h2>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-2">
       <div>
-        <h3
-          class="text-xl font-mono font-bold text-primary flex items-center mb-6"
-        >
+        <h3 class="text-primary mb-6 flex items-center font-mono text-xl font-bold">
           <span class="mr-2">#</span> Maintainer
         </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {
-            maintainerProjects.map((project) => (
-              <div class="project-card flex flex-col">
-                <div class="flex justify-between items-start mb-4">
-                  <div class="text-primary">
-                    <FolderIcon size={32} />
-                  </div>
-                  <div class="flex gap-3">
-                    {project.github ? (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        class="social-icon"
-                        aria-label={`GitHub repository for ${project.title}`}
-                      >
-                        <GitHubIcon size={18} />
-                      </a>
-                    ) : null}
-                    {project.npm ? (
-                      <a
-                        href={npmxUrl(project.npm)}
-                        target="_blank"
-                        class="social-icon"
-                        aria-label={`npmx page for ${project.title}`}
-                      >
-                        <img
-                          src="/npmx-logo.svg"
-                          alt="npmx"
-                          width="18"
-                          height="18"
-                        />
-                      </a>
-                    ) : null}
-                    {project.live ? (
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        class="social-icon"
-                        aria-label={`Live website for ${project.title}`}
-                      >
-                        <ExternalLinkIcon size={18} />
-                      </a>
-                    ) : null}
-                  </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {maintainerProjects.map((project) => (
+            <div class="project-card flex flex-col">
+              <div class="mb-4 flex items-start justify-between">
+                <div class="text-primary">
+                  <FolderIcon size={32} />
                 </div>
-                <h3 class="text-sm font-mono font-bold mb-2">
-                  <a href={project.github} target="_blank">
-                    {project.title}
-                  </a>
-                </h3>
-                <p class="text-xs text-muted-foreground">
-                  {project.description}
-                </p>
+                <div class="flex gap-3">
+                  {project.github ? (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      class="social-icon"
+                      aria-label={`GitHub repository for ${project.title}`}
+                    >
+                      <GitHubIcon size={18} />
+                    </a>
+                  ) : null}
+                  {project.npm ? (
+                    <a
+                      href={npmxUrl(project.npm)}
+                      target="_blank"
+                      class="social-icon"
+                      aria-label={`npmx page for ${project.title}`}
+                    >
+                      <img src="/npmx-logo.svg" alt="npmx" width="18" height="18" />
+                    </a>
+                  ) : null}
+                  {project.live ? (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      class="social-icon"
+                      aria-label={`Live website for ${project.title}`}
+                    >
+                      <ExternalLinkIcon size={18} />
+                    </a>
+                  ) : null}
+                </div>
               </div>
-            ))
-          }
+              <h3 class="mb-2 font-mono text-sm font-bold">
+                <a href={project.github} target="_blank">
+                  {project.title}
+                </a>
+              </h3>
+              <p class="text-muted-foreground text-xs">{project.description}</p>
+            </div>
+          ))}
         </div>
       </div>
 
       <div>
-        <h3
-          class="text-xl font-mono font-bold text-primary flex items-center mb-6"
-        >
+        <h3 class="text-primary mb-6 flex items-center font-mono text-xl font-bold">
           <span class="mr-2">#</span> Contributor
         </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {
-            contributorProjects.map((project) => (
-              <div class="project-card flex flex-col">
-                <div class="flex justify-between items-start mb-4">
-                  <div class="text-primary">
-                    <FolderIcon size={32} />
-                  </div>
-                  <div class="flex gap-3">
-                    {project.github ? (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        class="social-icon"
-                        aria-label={`GitHub repository for ${project.title}`}
-                      >
-                        <GitHubIcon size={18} />
-                      </a>
-                    ) : null}
-                    {project.npm ? (
-                      <a
-                        href={npmxUrl(project.npm)}
-                        target="_blank"
-                        class="social-icon"
-                        aria-label={`npmx page for ${project.title}`}
-                      >
-                        <img
-                          src="/npmx-logo.svg"
-                          alt="npmx"
-                          width="18"
-                          height="18"
-                        />
-                      </a>
-                    ) : null}
-                  </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {contributorProjects.map((project) => (
+            <div class="project-card flex flex-col">
+              <div class="mb-4 flex items-start justify-between">
+                <div class="text-primary">
+                  <FolderIcon size={32} />
                 </div>
-                <h3 class="text-sm font-mono font-bold mb-2">
-                  <a href={project.github} target="_blank">
-                    {project.title}
-                  </a>
-                </h3>
-                <p class="text-xs text-muted-foreground">
-                  {project.description}
-                </p>
+                <div class="flex gap-3">
+                  {project.github ? (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      class="social-icon"
+                      aria-label={`GitHub repository for ${project.title}`}
+                    >
+                      <GitHubIcon size={18} />
+                    </a>
+                  ) : null}
+                  {project.npm ? (
+                    <a
+                      href={npmxUrl(project.npm)}
+                      target="_blank"
+                      class="social-icon"
+                      aria-label={`npmx page for ${project.title}`}
+                    >
+                      <img src="/npmx-logo.svg" alt="npmx" width="18" height="18" />
+                    </a>
+                  ) : null}
+                </div>
               </div>
-            ))
-          }
+              <h3 class="mb-2 font-mono text-sm font-bold">
+                <a href={project.github} target="_blank">
+                  {project.title}
+                </a>
+              </h3>
+              <p class="text-muted-foreground text-xs">{project.description}</p>
+            </div>
+          ))}
         </div>
       </div>
     </div>
