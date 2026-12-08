@@ -39,7 +39,7 @@
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "knip": "^6.51.1",
-    "oxfmt": "^0.81.0",
+    "oxfmt": "^0.82.0",
     "sequoia-cli": "0.5.8",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
