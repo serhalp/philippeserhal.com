@@ -45,5 +45,5 @@
     "typescript-eslint": "^8.74.0",
     "unocss": "^66.13.1"
   },
-  "packageManager": "pnpm@12.28.0"
+  "packageManager": "pnpm@12.29.0"
 }
