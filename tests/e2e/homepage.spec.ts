@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const siteTitlePattern = /Philippe Serhal/;
 const writingHeadingPattern = /Publications & Writing/;
+const speakingHeadingPattern = /Speaking/;
 const ossHeadingPattern = /OSS/;
 const projectsHeadingPattern = /Projects/;
 const contactHeadingPattern = /Get In Touch/;
@@ -17,6 +18,7 @@ test("renders the homepage and primary navigation", async ({ page }) => {
   await expect(page).toHaveTitle(siteTitlePattern);
   await expect(page.getByRole("heading", { level: 1, name: "Philippe Serhal" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: writingHeadingPattern })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: speakingHeadingPattern })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: ossHeadingPattern })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: projectsHeadingPattern })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: contactHeadingPattern })).toBeVisible();
@@ -154,6 +156,57 @@ test("lets the enhanced contact form retry after a failed submission", async ({ 
   expect(params.get("name")).toBe("Test User");
   expect(params.get("email")).toBe("test@example.com");
   expect(params.get("message")).toBe("Hello from Playwright.");
+});
+
+test("enhances speaking video embeds and keeps a fallback without JavaScript", async ({
+  page,
+  browser,
+}) => {
+  await page.route("https://www.youtube-nocookie.com/**", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "text/html",
+      body: "<!doctype html><title>YouTube Embed</title>",
+    });
+  });
+
+  await page.goto("/");
+
+  const speaking = page.locator("#speaking");
+  await expect(speaking.getByText("ViteConf 2026")).toBeVisible();
+  await expect(speaking.getByText("Oct 15, 2026")).toBeVisible();
+  await expect(speaking.getByText("ZurichJS Conf 2026")).toBeVisible();
+  await expect(speaking.getByText("Sep 11, 2026")).toBeVisible();
+
+  const vitePlayButton = speaking.getByRole("button", {
+    name: "Play video: Ship Where You Vite: Your Framework Won't Need Deployment Adapters",
+  });
+  await expect(vitePlayButton).toBeVisible();
+
+  await vitePlayButton.click();
+
+  const iframe = speaking.locator(
+    'iframe[src="https://www.youtube-nocookie.com/embed/Gku8yyPuWLc?autoplay=1&rel=0"]',
+  );
+  await expect(iframe).toBeVisible();
+
+  const noJsPage = await browser.newPage({ javaScriptEnabled: false });
+  await noJsPage.goto("/");
+
+  const noJsSpeaking = noJsPage.locator("#speaking");
+  const noJsEmbeds = noJsSpeaking.locator("youtube-embed");
+  await expect(
+    noJsEmbeds.getByRole("link", {
+      name: 'Watch "Ship Where You Vite: Your Framework Won\'t Need Deployment Adapters" on YouTube',
+    }),
+  ).toHaveAttribute("href", "https://www.youtube.com/watch?v=Gku8yyPuWLc");
+  await expect(
+    noJsEmbeds.getByRole("link", {
+      name: 'Watch "How to make full-stack frameworks work on a platform like Netlify" on YouTube',
+    }),
+  ).toHaveAttribute("href", "https://www.youtube.com/watch?v=ljivJKM-CIM");
+
+  await noJsPage.close();
 });
 
 test("keeps the contact form usable without JavaScript", async ({ browser }) => {
