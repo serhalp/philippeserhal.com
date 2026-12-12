@@ -1,0 +1,133 @@
+---
+interface Props {
+  videoId: string;
+  title: string;
+}
+
+const { videoId, title } = Astro.props;
+const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+---
+
+<youtube-embed class="block" data-video-id={videoId} data-video-title={title}>
+  <div
+    class="bg-terminal border-border relative aspect-video overflow-hidden rounded-md border"
+    data-youtube-stage
+  >
+    <a
+      href={watchUrl}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`Watch "${title}" on YouTube`}
+      class="group/embed relative block h-full w-full"
+      data-youtube-trigger
+    >
+      <picture>
+        <source
+          srcset={`https://i.ytimg.com/vi_webp/${encodeURIComponent(videoId)}/maxresdefault.webp`}
+          type="image/webp"
+        />
+        <img
+          src={`https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/maxresdefault.jpg`}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover transition-transform duration-300 group-hover/embed:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover/embed:scale-100"
+        />
+      </picture>
+
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/25 transition-colors duration-200 group-hover/embed:bg-black/15 motion-reduce:transition-none"
+      >
+        <span class="bg-background/90 border-border text-foreground group-hover/embed:border-primary group-hover/embed:bg-primary group-hover/embed:text-primary-foreground flex h-14 w-20 items-center justify-center rounded-lg border transition-colors duration-200 motion-reduce:transition-none">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <polygon points="7 4 20 12 7 20 7 4"></polygon>
+          </svg>
+        </span>
+      </span>
+    </a>
+  </div>
+</youtube-embed>
+
+<script>
+  class YouTubeEmbed extends HTMLElement {
+    #initialized = false;
+
+    connectedCallback() {
+      if (this.#initialized) return;
+      this.#initialized = true;
+
+      const videoId = this.dataset.videoId;
+      const videoTitle = this.dataset.videoTitle ?? "YouTube video";
+      const stage = this.querySelector<HTMLElement>("[data-youtube-stage]");
+      const trigger = this.querySelector<HTMLAnchorElement>("[data-youtube-trigger]");
+
+      if (!videoId || !stage || !trigger) return;
+
+      // Upgrade the no-JS YouTube link to a button that mounts the embed inline.
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `${trigger.className} cursor-pointer border-0 bg-transparent p-0 text-left`;
+      button.setAttribute("aria-label", `Play video: ${videoTitle}`);
+      button.dataset.youtubeTrigger = "button";
+      button.append(...trigger.childNodes);
+      trigger.replaceWith(button);
+
+      button.addEventListener(
+        "click",
+        () => {
+          this.#mountIframe(stage, videoId, videoTitle);
+        },
+        { once: true },
+      );
+    }
+
+    #mountIframe(stage: HTMLElement, videoId: string, videoTitle: string) {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+      iframe.title = videoTitle;
+      iframe.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.className = "youtube-embed-frame h-full w-full border-0";
+
+      stage.replaceChildren(iframe);
+      iframe.focus();
+    }
+  }
+
+  if (!customElements.get("youtube-embed")) {
+    customElements.define("youtube-embed", YouTubeEmbed);
+  }
+</script>
+
+<style>
+  [data-youtube-trigger]:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: -2px;
+  }
+
+  .youtube-embed-frame {
+    opacity: 1;
+    transition: opacity 200ms ease-out;
+  }
+
+  @starting-style {
+    .youtube-embed-frame {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .youtube-embed-frame {
+      transition: none;
+    }
+  }
+</style>

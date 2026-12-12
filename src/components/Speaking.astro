@@ -1,0 +1,119 @@
+---
+import ExternalLinkIcon from "./icons/ExternalLinkIcon.astro";
+import YouTubeEmbed from "./YouTubeEmbed.astro";
+
+interface Talk {
+  title: string;
+  event: string;
+  date: Date;
+  youtubeId: string;
+  talkUrl?: string;
+  description: string;
+}
+
+const talks: Talk[] = [
+  {
+    title: "Ship Where You Vite: Your Framework Won't Need Deployment Adapters",
+    event: "ViteConf 2026",
+    date: new Date("2026-10-15T00:00:00Z"),
+    youtubeId: "Gku8yyPuWLc",
+    talkUrl: "https://viteconf.org/schedule",
+    description:
+      "What if deploying a Vite framework needed one plugin per platform instead of one per framework-platform pair (7 instead of 105)? A look at the ~99-line plugin shipping TanStack Start with no framework-specific code, and what Vite still needs to expose.",
+  },
+  {
+    title: "How to make full-stack frameworks work on a platform like Netlify",
+    event: "ZurichJS Conf 2026",
+    date: new Date("2026-09-11T00:00:00Z"),
+    youtubeId: "ljivJKM-CIM",
+    talkUrl:
+      "https://conf.zurichjs.com/talks/how-to-make-full-stack-frameworks-work-on-a-platform-like-netlify",
+    description:
+      "Behind the scenes of what it takes to make full-stack frameworks (Next.js, Astro, Nuxt, Remix, SvelteKit, Angular, and more) work seamlessly on deployment platforms across local dev and production builds.",
+  },
+];
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+
+const youtubeUrl = (videoId: string) =>
+  `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+---
+
+<section id="speaking" aria-labelledby="speaking-heading" class="bg-secondary/20 py-20">
+  <div class="container">
+    <h2 id="speaking-heading" class="section-title">
+      Speaking
+    </h2>
+
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+      {talks.map((talk) => {
+        const videoLink = youtubeUrl(talk.youtubeId);
+
+        return (
+          <article class="project-card flex flex-col gap-4">
+            <div class="flex items-baseline justify-between gap-4">
+              <span class="text-primary font-mono text-sm font-bold">{talk.event}</span>
+              <time
+                datetime={talk.date.toISOString().slice(0, 10)}
+                class="text-muted-foreground font-mono text-xs"
+              >
+                {formatDate(talk.date)}
+              </time>
+            </div>
+
+            <YouTubeEmbed videoId={talk.youtubeId} title={talk.title} />
+
+            <h3 class="text-xl font-bold text-balance">
+              <a
+                href={talk.talkUrl ?? videoLink}
+                target="_blank"
+                rel="noreferrer"
+                class="hover:text-primary transition-colors"
+              >
+                {talk.title}
+              </a>
+            </h3>
+
+            <p class="text-muted-foreground text-sm leading-relaxed">{talk.description}</p>
+
+            <div class="mt-auto flex flex-wrap items-center gap-5 pt-2 font-mono text-xs">
+              <a
+                href={videoLink}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Watch "${talk.title}" on YouTube`}
+                class="text-primary hover:text-accent inline-flex items-center gap-1.5 transition-colors"
+              >
+                <span>Watch on YouTube</span>
+                <span aria-hidden="true" class="inline-flex">
+                  <ExternalLinkIcon size={14} />
+                </span>
+              </a>
+
+              {talk.talkUrl ? (
+                <a
+                  href={talk.talkUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${talk.event} page for "${talk.title}"`}
+                  class="text-muted-foreground hover:text-primary inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <span>Conference page</span>
+                  <span aria-hidden="true" class="inline-flex">
+                    <ExternalLinkIcon size={14} />
+                  </span>
+                </a>
+              ) : null}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
