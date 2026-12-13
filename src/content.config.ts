@@ -10,7 +10,7 @@ const articles = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      pubDate: z.date(),
+      pubDate: z.coerce.date(),
       description: z.string(),
       author: z.string().default("Philippe Serhal"),
       ogImage: image().optional(),
